@@ -1,51 +1,51 @@
-# A circle packing of radius 6.321617
+# How large can the central circle be?
 
-Can a circle of radius **6.2 or larger** belong to a finite packing in which every circle of radius **r > 1** touches exactly three circles of radius **r − 1**?
+[Erich Friedman’s Math Magic problem 29](https://erich-friedman.github.io/mathmagic/unsolved.html) asks whether the largest circle can reach radius **6.2**. In the plane, pack circles with disjoint interiors. Every circle of radius $r>1$ must touch exactly three circles of radius $r-1$. Smaller circles can be shared by several larger ones.
 
-**Yes.** This construction uses 508 circles with disjoint interiors. The largest has radius 6.321617. This answers the existence question in [Erich Friedman's Math Magic problem 29](https://erich-friedman.github.io/mathmagic/unsolved.html). The maximum possible radius is a separate question.
+**Yes.** This 484-circle packing reaches **6.321617793114066282…**. No sufficiently small change to these circles can increase the largest radius, even if the change breaks the threefold symmetry.
 
-[Read the illustrated proof and exact construction data (PDF)](circle-packing-6321617.pdf) · [Inspect the verifier](verify_6321617.py)
+[Construction and local maximum proof](PROOF.md) · [Universal upper bound](UPPER.md)
 
-<p align="center">
-  <img src="packing-6321617.png" width="590" alt="Three sectors of successively smaller circles surround a central circle of radius 6.321617. The smallest circles appear in groups of three.">
-</p>
+![The full packing and a close-up of circle 12 with its three children, circles 26, 29 and 30.](packing-local.png)
 
-## Verify the result
+## How close is this to the limit?
 
-Download [verify_6321617.py](verify_6321617.py) and run it with Python 3.8 or later. It uses only the standard library and includes all construction data.
+Let $M$ be the supremum of the largest radius over all valid finite packings. The two proofs give
+
+$$
+6.321617793114066282 < M \le 11.35.
+$$
+
+The exact global limit remains unknown. The two results have different scopes.
+
+| Result | Argument | Reproduce the checks |
+|---|---|---|
+| A local maximum lies strictly between 6.321617793114066282 and 6.321617793114066283. | [An 88-circle subset prevents any small improvement. The other circles complete the packing.](PROOF.md) | [verify_local.py](verify_local.py) |
+| Every valid packing has largest radius strictly below 11.35. | [Above this threshold, the required circles occupy more area than the space available.](UPPER.md) | [verify_upper.py](verify_upper.py) |
+
+The local proof shows that a larger packing would require a change beyond small adjustments of this one. The general upper bound makes no symmetry assumption and allows any number of circles.
+
+## Run the checks
+
+Both scripts include their data and use only the standard library. Run them with Python 3.8 or later.
 
 ```sh
-python3 verify_6321617.py
+python3 verify_local.py
+python3 verify_upper.py
 ```
 
-A successful run ends with `PASS` and reports the following counts.
+The first script verifies 534 required tangencies, 51 other tangencies and 116,301 strictly separated pairs. It uses floating point to suggest an approximate inverse matrix, then verifies the certificate with integers. The second script uses exact fractions for the counting and area calculations in the upper-bound proof. Both runs should report `PASS`. The written proofs explain why these checks suffice.
 
-| Check | Result |
-| --- | ---: |
-| Circles | 508 |
-| Circles required to touch three smaller ones | 184 |
-| Exact tangencies | 552 |
-| Other pairs with a gap greater than 0.0000004 | 128,226 |
-| Total pairs checked | 128,778 |
+## How the construction changed
 
-## How it works
+The [original May 2018 page](https://erich-friedman.github.io/mathmagic/0518.html) credits Joe DeVincentis with a packing of radius 6.193+. His diagram was the starting point for this work.
 
-The same sector repeats at 120° and 240°. Within a sector, the two sides can differ. This gives room for **45 smaller circles** to touch two larger circles each. The process ends at radius 0.321617, where no further contacts are required.
+| Largest radius | Circles | What changed |
+|---|---:|---|
+| [6.21](https://github.com/augult/math/tree/acfaf46c9a50c4f346331957f4205e209df84c4c) | 484 | The first construction here exceeded 6.2. |
+| [6.321617](circle-packing-6321617.pdf) | 508 | Splitting six shared circles into pairs made more room. Each added circle needed three children. |
+| [6.321617793114066282…](PROOF.md) | 484 | Six gaps closed. The new contacts allowed 24 circles to be removed while keeping exactly three children per parent. |
 
-| Radius | 6.321617 | 5.321617 | 4.321617 | 3.321617 | 2.321617 | 1.321617 | 0.321617 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Circles | 1 | 3 | 9 | 21 | 42 | 108 | 324 |
+The [illustrated PDF](circle-packing-6321617.pdf), [diagram](packing-6321617.png) and [earlier verifier](verify_6321617.py) describe the 508-circle version. Its simpler construction uses explicit placements throughout.
 
-For a parent of radius *r*, the distance to the center of a child must be *r* + (*r* − 1) = $2r - 1$. The construction places each child at exactly this distance. For a shared child, it uses the intersection of two equal-radius circles around the parent centers.
-
-The placement formulas establish exact tangency. The verifier uses integer interval arithmetic to prove that all other pairs are separated. It rounds bounds outwards so that uncertainty can only make the check harder to pass. The picture is for illustration.
-
-For a detailed audit, see page 2 of the PDF for the formulas and pages 3 and 4 for the integer tables. These correspond to `PLAN` in the script.
-
-## From 6.21 to 6.321617
-
-In the [earlier construction](https://github.com/augult/math/tree/acfaf46c9a50c4f346331957f4205e209df84c4c), six small circles each touched two larger ones in tight spots. Replacing each of the six with a pair of circles allowed one of each pair to occupy an interior gap. With three new children per extra circle, this raised the total from 484 to 508.
-
-## Background
-
-[The original May 2018 problem](https://erich-friedman.github.io/mathmagic/0518.html) credits Joe DeVincentis with a packing of radius 6.193+. His diagram was the starting point for this construction. The 6.321617 construction and verifier were developed with ChatGPT. Independent checks are welcome.
+The constructions and arguments were developed with ChatGPT. They have not been independently peer reviewed. Corrections and independent checks are welcome.
