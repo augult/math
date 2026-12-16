@@ -39,11 +39,17 @@ At **6.46 or above**, at most one pair of the first three children can share a c
 
 A [separate restriction](adjacent_fork.md) applies one level deeper. Even within a single first-level branch, two neighboring shared children cannot both share on both sides in the specified pattern. These results still allow arrangements with zero or one second-level share.
 
-The [9.46 upper bound](UPPER_946.md) uses the [two-share theorem](two_shares.md) together with separate counting and area arguments. **Both 6.5 and 6.8 remain open.** The complete construction at 6.403242184680039089… is unchanged.
+The [9.46 upper bound](UPPER_946.md) uses the [two-share theorem](two_shares.md) together with separate counting and area arguments. **6.5 remains open.** The complete construction at 6.403242184680039089… is unchanged.
+
+## Exactly 6.8: a proposed exclusion
+
+A [computer-assisted argument](EXACT68.md) rules out a circle of radius **exactly 6.8** if the two local angle inequalities hold. The [C++17 checker](check68.cc) verifies them by enclosing continuous ranges of angles, allowing children to be shared. This argument is **under review**, not independently peer reviewed. It does **not** rule out all larger radii: feasibility has not been assumed monotone. The upper bound remains 9.46.
+
+See [the reproduction instructions](EXACT68.md#arithmetic-and-reproduction) and [negative controls](controls68.py). Optionally, run `python3 orientation68.py` from the repository root to [check angle ordering](orientation68.py) against the 460-circle construction and its mirror. That numerical regression is not part of the proof.
 
 ## Run the checks
 
-All seven scripts include their data and use only the standard library. Run them with Python 3.8 or later.
+The seven Python scripts below include their data and use only the standard library. Run them with Python 3.8 or later.
 
 ```sh
 python3 verify_6403242.py
