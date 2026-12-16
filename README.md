@@ -4,7 +4,7 @@
 
 **Yes.** The new **460-circle packing** reaches **6.403242184680039089…**. It is a **local maximum**: no sufficiently small change to these circles can increase the largest radius, even if the change breaks the threefold symmetry. The global maximum is unknown.
 
-[New construction, proof and verifier](verify_6403242.py) · [Earlier 484-circle proof](PROOF.md) · [Universal upper bound](UPPER.md)
+[New construction, proof and verifier](verify_6403242.py) · [Earlier 484-circle proof](PROOF.md) · [Universal upper bound](UPPER_946.md)
 
 ## The 460-circle construction
 
@@ -17,7 +17,7 @@ The [self-contained proof](verify_6403242.py) uses integer interval arithmetic t
 Let $M$ be the supremum of the largest radius over all valid finite packings. The strongest lower bound here and the universal upper bound give
 
 $$
-6.403242184680039089 < M \le 11.35.
+6.403242184680039089 < M \le 9.46.
 $$
 
 The local and global results have different scopes.
@@ -26,7 +26,8 @@ The local and global results have different scopes.
 |---|---|---|
 | The 460-circle local maximum is strictly between 6.403242184680039089 and 6.403242184680039090. | [The core equations and derivative tests certify the construction and local maximality.](verify_6403242.py) | [verify_6403242.py](verify_6403242.py) |
 | The earlier 484-circle local maximum lies strictly between 6.321617793114066282 and 6.321617793114066283. | [An 88-circle subset prevents any small improvement. The other circles complete the packing.](PROOF.md) | [verify_local.py](verify_local.py) |
-| Every valid packing has largest radius strictly below 11.35. | [Above this threshold, the required circles occupy more area than the space available.](UPPER.md) | [verify_upper.py](verify_upper.py) |
+| Every valid packing has largest radius strictly below 9.46. | [The two-share theorem, circular order and area exclude all larger packings.](UPPER_946.md) | [verify_two_shares.py](verify_two_shares.py) and [verify_946.py](verify_946.py) |
+| The earlier, coarser upper bound was 11.35. | [Above this threshold, the required circles occupy more area than the space available.](UPPER.md) | [verify_upper.py](verify_upper.py) |
 
 A larger packing would require more than small adjustments of the 460-circle configuration. The general upper bound makes no symmetry assumption and allows any number of circles.
 
@@ -34,15 +35,15 @@ A larger packing would require more than small adjustments of the 460-circle con
 
 For a starting radius of at least **6.1**, if two first-level circles share a second-level circle, at most one of its three children can also touch another second-level circle from either of those branches. The [proof and counting consequence](fork_complete.md) use no symmetry assumption. They rule out a family of arrangements, **not** radius 6.5 itself.
 
-At **6.46 or above**, at most one pair of the first three children can share a child. So at least eight distinct second-level circles are required. [Why two shares cannot fit](two_shares.md) covers arbitrary arrangements of the later levels. The count of **at least 19 third-level circles is conditional**: it requires that no third-level circle have two parents without a common first-level parent.
+At **6.46 or above**, at most one pair of the first three children can share a child. So at least eight distinct second-level circles are required. [Why two shares cannot fit](two_shares.md) covers arbitrary arrangements of the later levels. At this threshold the count of **at least 19 third-level circles is conditional**: it requires that no third-level circle have two parents without a common first-level parent. The 9.46 upper-bound argument derives its counts separately, allowing cross-branch sharing.
 
 A [separate restriction](adjacent_fork.md) applies one level deeper. Even within a single first-level branch, two neighboring shared children cannot both share on both sides in the specified pattern. These results still allow arrangements with zero or one second-level share.
 
-**Neither restriction gives a new global bound.** Both 6.5 and 6.8 remain open. The complete construction at 6.403242184680039089… and the universal upper bound of 11.35 are unchanged.
+The [9.46 upper bound](UPPER_946.md) uses the [two-share theorem](two_shares.md) together with separate counting and area arguments. **Both 6.5 and 6.8 remain open.** The complete construction at 6.403242184680039089… is unchanged.
 
 ## Run the checks
 
-All six scripts include their data and use only the standard library. Run them with Python 3.8 or later.
+All seven scripts include their data and use only the standard library. Run them with Python 3.8 or later.
 
 ```sh
 python3 verify_6403242.py
@@ -51,11 +52,12 @@ python3 verify_upper.py
 python3 verify_fork.py
 python3 verify_two_shares.py
 python3 verify_adjacent.py
+python3 verify_946.py
 ```
 
 `verify_6403242.py` checks all **105,570 pairs**: 525 required tangencies, 90 other exact tangencies and 104,955 gaps greater than 0.0001. It also encloses the radius between consecutive multiples of $10^{-40}$. The proof is at the top of the file.
 
-`verify_local.py` checks the earlier 484-circle construction. `verify_upper.py` uses exact fractions for the counting and area argument. `verify_fork.py` checks the angle inequality for the first restriction. `verify_two_shares.py` and `verify_adjacent.py` check the interval inequalities for the two restrictions at 6.46. All six should report `PASS`.
+`verify_local.py` checks the earlier 484-circle construction. `verify_upper.py` checks the earlier 11.35 bound. `verify_fork.py` checks the angle inequality for the first restriction. `verify_two_shares.py` and `verify_adjacent.py` check the interval inequalities for the two restrictions at 6.46. `verify_946.py` checks the rational area comparisons for 9.46 and relies on the two-share result. All seven should report `PASS`.
 
 ## How the construction changed
 
