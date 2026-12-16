@@ -30,24 +30,32 @@ The local and global results have different scopes.
 
 A larger packing would require more than small adjustments of the 460-circle configuration. The general upper bound makes no symmetry assumption and allows any number of circles.
 
-## A restriction on sharing
+## Restrictions on sharing
 
 For a starting radius of at least **6.1**, if two first-level circles share a second-level circle, at most one of its three children can also touch another second-level circle from either of those branches. The [proof and counting consequence](fork_complete.md) use no symmetry assumption. They rule out a family of arrangements, **not** radius 6.5 itself.
 
+At **6.46 or above**, at most one pair of the first three children can share a child. So at least eight distinct second-level circles are required. [Why two shares cannot fit](two_shares.md) covers arbitrary arrangements of the later levels. The count of **at least 19 third-level circles is conditional**: it requires that no third-level circle have two parents without a common first-level parent.
+
+A [separate restriction](adjacent_fork.md) applies one level deeper. Even within a single first-level branch, two neighboring shared children cannot both share on both sides in the specified pattern. These results still allow arrangements with zero or one second-level share.
+
+**Neither restriction gives a new global bound.** Both 6.5 and 6.8 remain open. The complete construction at 6.403242184680039089… and the universal upper bound of 11.35 are unchanged.
+
 ## Run the checks
 
-All four scripts include their data and use only the standard library. Run them with Python 3.8 or later.
+All six scripts include their data and use only the standard library. Run them with Python 3.8 or later.
 
 ```sh
 python3 verify_6403242.py
 python3 verify_local.py
 python3 verify_upper.py
 python3 verify_fork.py
+python3 verify_two_shares.py
+python3 verify_adjacent.py
 ```
 
 `verify_6403242.py` checks all **105,570 pairs**: 525 required tangencies, 90 other exact tangencies and 104,955 gaps greater than 0.0001. It also encloses the radius between consecutive multiples of $10^{-40}$. The proof is at the top of the file.
 
-`verify_local.py` checks the earlier 484-circle construction. `verify_upper.py` uses exact fractions for the counting and area argument. `verify_fork.py` checks the angle inequality for the sharing restriction. All four should report `PASS`.
+`verify_local.py` checks the earlier 484-circle construction. `verify_upper.py` uses exact fractions for the counting and area argument. `verify_fork.py` checks the angle inequality for the first restriction. `verify_two_shares.py` and `verify_adjacent.py` check the interval inequalities for the two restrictions at 6.46. All six should report `PASS`.
 
 ## How the construction changed
 
