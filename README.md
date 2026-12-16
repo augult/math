@@ -4,7 +4,7 @@
 
 **Yes.** The new **460-circle packing** reaches **6.403242184680039089…**. It is a **local maximum**: no sufficiently small change to these circles can increase the largest radius, even if the change breaks the threefold symmetry. The global maximum is unknown.
 
-[New construction, proof and verifier](verify_6403242.py) · [Earlier 484-circle proof](PROOF.md) · [Universal upper bound](UPPER_946.md)
+[New construction, proof and verifier](verify_6403242.py) · [Earlier 484-circle proof](PROOF.md) · [Proposed 6.8 upper bound](UPPER_680.md) · [Earlier upper bound](UPPER_946.md)
 
 ## The 460-circle construction
 
@@ -14,19 +14,20 @@ The [self-contained proof](verify_6403242.py) uses integer interval arithmetic t
 
 ## How close is this to the limit?
 
-Let $M$ be the supremum of the largest radius over all valid finite packings. The strongest lower bound here and the universal upper bound give
+Let $M$ be the supremum of the largest radius over all valid finite packings. The 460-circle construction and a new [computer-assisted upper-bound argument](UPPER_680.md) give the proposed interval
 
 $$
-6.403242184680039089 < M \le 9.46.
+6.403242184680039089 < M \le 6.8.
 $$
 
-The local and global results have different scopes.
+The proposed upper bound is **under review**, not independently peer reviewed. The exact supremum is unknown, and **6.5 remains open**.
 
 | Result | Argument | Reproduce the checks |
 |---|---|---|
 | The 460-circle local maximum is strictly between 6.403242184680039089 and 6.403242184680039090. | [The core equations and derivative tests certify the construction and local maximality.](verify_6403242.py) | [verify_6403242.py](verify_6403242.py) |
 | The earlier 484-circle local maximum lies strictly between 6.321617793114066282 and 6.321617793114066283. | [An 88-circle subset prevents any small improvement. The other circles complete the packing.](PROOF.md) | [verify_local.py](verify_local.py) |
-| Every valid packing has largest radius strictly below 9.46. | [The two-share theorem, circular order and area exclude all larger packings.](UPPER_946.md) | [verify_two_shares.py](verify_two_shares.py) and [verify_946.py](verify_946.py) |
+| Proposed: no disk can have radius at least 6.8. | [Two local angle inequalities contradict each other.](UPPER_680.md) | [check_all68.cc](check_all68.cc) and [negative controls](controls_all68.py) |
+| The earlier upper bound excluded every radius at least 9.46. | [The two-share theorem, circular order and area exclude all larger packings.](UPPER_946.md) | [verify_two_shares.py](verify_two_shares.py) and [verify_946.py](verify_946.py) |
 | The earlier, coarser upper bound was 11.35. | [Above this threshold, the required circles occupy more area than the space available.](UPPER.md) | [verify_upper.py](verify_upper.py) |
 
 A larger packing would require more than small adjustments of the 460-circle configuration. The general upper bound makes no symmetry assumption and allows any number of circles.
@@ -39,11 +40,23 @@ At **6.46 or above**, at most one pair of the first three children can share a c
 
 A [separate restriction](adjacent_fork.md) applies one level deeper. Even within a single first-level branch, two neighboring shared children cannot both share on both sides in the specified pattern. These results still allow arrangements with zero or one second-level share.
 
-The [9.46 upper bound](UPPER_946.md) uses the [two-share theorem](two_shares.md) together with separate counting and area arguments. **Both 6.5 and 6.8 remain open.** The complete construction at 6.403242184680039089… is unchanged.
+The [9.46 upper bound](UPPER_946.md) uses the [two-share theorem](two_shares.md) together with separate counting and area arguments.
+
+## Why the new check covers all radii at least 6.8
+
+The [proposed proof](UPPER_680.md) allows shared children and does not assume symmetry. It scales the geometry so each fixed-angle displacement is an affine function of a parameter in $(0,1]$. If the **same pair** strictly overlaps at both ends of a parameter interval, it overlaps throughout that interval. The checker uses this fact to cover continuous ranges of radii and angles. It does not assume that excluding exactly 6.8 excludes larger radii.
 
 ## Run the checks
 
-All seven scripts include their data and use only the standard library. Run them with Python 3.8 or later.
+The [new checker](check_all68.cc) needs C++17 with signed 128-bit integers and assertions enabled. Use no fast-math. See [the reproduction notes](UPPER_680.md#arithmetic-and-reproduction) for expected output. The [controls](controls_all68.py) check potential coincidences, distinct obstacles, exact tangency, and five deliberately unsuccessful variants. Those failures do not establish a lower bound.
+
+```sh
+g++ -std=c++17 -O3 check_all68.cc -o check_all68
+./check_all68
+python3 controls_all68.py
+```
+
+The seven earlier scripts below include their data and use only the standard library. Run them with Python 3.8 or later.
 
 ```sh
 python3 verify_6403242.py
