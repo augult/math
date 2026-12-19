@@ -90,3 +90,7 @@ The [original May 2018 page](https://erich-friedman.github.io/mathmagic/0518.htm
 The [illustrated PDF](circle-packing-6321617.pdf), [diagram](packing-6321617.png) and [earlier verifier](verify_6321617.py) describe the 508-circle version. Its simpler construction uses explicit placements throughout.
 
 The constructions and arguments were developed with ChatGPT. They have not been independently peer reviewed. Corrections and independent checks are welcome.
+
+## Other open-problem results
+
+See [the exact certificates and sphere configurations](open-problems/README.md).

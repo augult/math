@@ -1,0 +1,14 @@
+# Counterexamples to hexagonal optimality for few-distance sets
+
+Li-Ren Bao and Wei-Hsuan Yu's [2025 preprint](https://arxiv.org/pdf/2509.00880), Conjecture 3, proposes that taking the entire triangular lattice inside any regular hexagon of integral side length or any equiangular hexagon with alternating side lengths k and k+1 produces a maximum-size set for its number of distances. The following explicit examples disprove both branches. All comparisons have *exactly* the stated number of positive distances on each side.
+
+Represent a point of the triangular lattice by (a,b) in the basis (1,0),(1/2,√3/2). Its squared norm is Q(a,b)=a²+ab+b². Two distances agree if and only if their integer squared norms agree.
+
+* The regular side-11 hexagon max(|a|,|b|,|a+b|)≤11 has 397 points and 129 distances. The shifted lattice disk Q(6a−1,6b−2)≤3997 has 402 points and 129 distances.
+* The alternating 11/12 hexagon has vertices (0,0),(11,0),(11,12),(0,23),(−12,23),(−12,12) in cyclic order. Its 432 points have 138 distances. The centered lattice disk Q(a,b)≤117 has 433 points and 138 distances.
+
+In addition, the same paper's §4.3 table lists size 63 for distance cap 25 and 79 for cap 31, conjecturing that the table's constructions are maximum. The inclusive integer row ranges in the accompanying checker yield 64 points at exactly 25 distances and 81 points at exactly 31 distances, respectively. [Ahmed and Snevily (2013), §2.2](https://doi.org/10.37236/3263) previously constructed 64 at 25 and 80 at 31, so our first row is a recovery of their bound, not an advance on it. The 81-point example improves both papers' bounds at 31. An additional row certificate gives 111 points at exactly 41 distances versus Ahmed–Snevily’s 109. These are unrestricted planar lower bounds, not exact maxima or claims of worldwide priority.
+
+**Verification.** Run `python3 check_triangular.py`. The checker enumerates every lattice point of both hexagons and disks and every unordered pair in all seven configurations, without tolerances, optimizing, or stochastic steps. To see the disk bounding box is complete, note Q(u,v)≥(3/4)max(u²,v²), by completing the square in either coordinate. Orthogonal physical coordinates are never numerically approximated.
+
+**Scope and prior work.** This does not disprove Bao–Yu Conjecture 4, about obtaining an optimum by deleting points from a larger hexagon, or the Erdős–Fishburn conjecture on triangular-lattice optimality. [Balaji et al., §4](https://arxiv.org/pdf/1911.11688) already reported numerical evidence that large lattice disks outperform large hexagonal arrays, before Bao and Yu made their conjecture. The claims here are exact comparisons and lower-bound witnesses, not the discovery of the lattice-disk idea or a solution of the general Erdős distinct-distances problem.
